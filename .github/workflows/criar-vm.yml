@@ -8,7 +8,7 @@ on:
 jobs:
   tentar:
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
 
@@ -38,4 +38,4 @@ jobs:
       - name: Tentar criar
         env:
           PUBKEY: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDea2E7319R7X0pO7/5jUafNEzzIcm63jDe8UJTyzu/dQyEeEZ1Wzdo0b/qwWx203iimaxGeEeXyPAYWJPSfg/RDFNnBDZPYRMVtOFTk/xZOjzAFGg45FfrcGewx9mjZiISFsdVssqNP8FIZNalfFC3Bodx8cA0aHrrSPTN43oNEawG8seKFF5yEq+fyoE+9lazzrDpR4owJ/ZUWo+QYSswuZGCgK59jDNz3GenUc7S5UekOTErirnOCHRq+SlRL/PHbDDkMuDus7wTrU2YnZKK8VnAqP7mTzctAK+XZ+4TfFjiqC8X/QwuWqCRxI7LvA/9uRzaR+jitcdvu2rWqeN9 ssh-key-2026-12-14"
-        run: bash tentar.sh
+        run: for i in $(seq 1 28); do out=$(bash tentar.sh); echo "$out"; echo "$out" | grep -q CRIADO && break; sleep 400; done
